@@ -1,0 +1,437 @@
+---
+title: "Correlation and Regression Analysis in Social Science Research"
+subtitle: "PGDDP 38 | Module 5, Day 7 | NAPD"
+author: "Md. Rasel Biswas, Assistant Professor, IASDS, University of Dhaka"
+date: "2 December 2026"
+lang: en
+format:
+  beamer:
+    theme: Madrid
+    aspectratio: 169
+    fontsize: 12pt
+    slide-level: 2
+    pdf-engine: pdflatex
+    include-in-header:
+      text: |
+        \usepackage{booktabs,tikz}
+        \definecolor{deckblue}{HTML}{173B5E}
+        \definecolor{deckteal}{HTML}{197D79}
+        \definecolor{deckorange}{HTML}{B65124}
+        \setbeamercolor{structure}{fg=deckblue}
+        \setbeamercolor{frametitle}{fg=white,bg=deckblue}
+        \setbeamertemplate{navigation symbols}{}
+        \setbeamertemplate{footline}[frame number]
+---
+
+<!--
+FACILITATOR PLAN | 120 minutes including a five-minute break
+  0–12   Research questions and paired observations. Ask for examples from participants' work.
+ 12–35   Read the scatterplots, work through Pearson's r, and discuss when ranks help.
+ 35–55   Fit a regression line. Build the slope and intercept on the board.
+ 55–60   Break.
+ 60–80   Calculate predictions and residuals, interpret R-squared, and check the fit.
+ 80–105  Discuss adjusted associations, uncertainty, confounding and causal claims.
+105–120  Pair exercise (7 min), debrief (6 min) and closing check (2 min).
+
+All figures are illustrative. The same five trainees are used for hand calculation
+throughout. Explain the larger 120-person example as a separate study.
+Ask discussion questions before advancing. Answers are in source comments.
+The opening example and activity can be done on paper or with a calculator.
+If time runs short, compute the cross-products once and treat rank
+correlation as an optional discussion. Keep the causal discussion and reporting exercise.
+Render with: quarto render PGDDP38_Day7_Correlation_Regression_Beamer.qmd
+-->
+
+## Research Questions
+
+A district agriculture office reviews a voluntary training programme. It records the sessions attended and a post-training knowledge score for each participant.
+
+- **Association.** Do trainees who attend more sessions tend to score higher?
+- **Prediction.** What score does the fitted model predict for someone who attends four sessions?
+- **Causal effect.** How much would a trainee's score change if they attended one more session?
+
+**Question.** What would you need to know to answer the third question credibly?
+
+
+<!-- Answer: We need a credible comparison of outcomes under different
+attendance levels. Voluntary attendance can be related to prior knowledge,
+availability or motivation. Ask for a parallel example from the group. -->
+
+## Paired Observations
+
+Each row is **one trainee**.
+
+```{=latex}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Trainee} & \textbf{Sessions attended ($x$)} & \textbf{Post-test score ($y$, out of 100)} \\
+\midrule
+A & 1 & 52 \\
+B & 2 & 58 \\
+C & 3 & 55 \\
+D & 4 & 67 \\
+E & 5 & 68 \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+<!--**Question.** Could we sort the scores independently from the attendance counts before analysis?
+
+<!-- Answer: No. Independent sorting can attach a score to the wrong person
+and create a different association. Also check missing matches and duplicate IDs. -->
+
+## Scatterplots
+
+Each point represents one paired observation. Look for **direction**, **shape** and **unusual points** before computing a summary.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[x=.46cm,y=.43cm,font=\small]
+\foreach \dx/\paneltitle in {0/{Positive pattern},8.5/{Negative pattern},17/{Curved pattern}}{
+  \begin{scope}[xshift=\dx*.46cm]
+    \draw[->,gray!80] (0,0) -- (6.0,0) node[right] {$x$};
+    \draw[->,gray!80] (0,0) -- (0,5.8) node[above] {$y$};
+    \node[text=deckblue,font=\small\bfseries] at (3,6.6) {\paneltitle};
+  \end{scope}
+}
+\foreach \x/\y in {1/1.1,2/1.8,3/1.5,4/3.55,5/4.9}{
+  \fill[deckteal] (\x,\y) circle (2.6pt);
+}
+\begin{scope}[xshift=3.91cm]
+\foreach \x/\y in {1/4.9,2/4.05,3/3.3,4/3.55,5/1.25}{
+  \fill[deckteal] (\x,\y) circle (2.6pt);
+}
+\end{scope}
+\begin{scope}[xshift=7.82cm]
+\foreach \x/\y in {1/5,2/2,3/1,4/2,5/5}{
+  \fill[deckorange] (\x,\y) circle (2.6pt);
+}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+```
+
+**Question.** Which panel would a single straight-line summary describe poorly?
+
+<!-- Answer: The curved panel. Its Pearson r is exactly zero because the left
+and right sides offset each other. The variables still have a clear relationship. -->
+
+## Pearson Correlation
+
+Pearson's $r$ measures the **direction and strength of a linear association** between two quantitative variables.
+
+$$
+r=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum (x_i-\bar{x})^2\;\sum(y_i-\bar{y})^2}}.
+$$
+
+- $r$ ranges from $-1$ to $+1$. A value near either endpoint indicates a tight straight-line pattern.
+- A value near zero indicates little linear association. A curved relationship may still be present.
+- Swapping $x$ and $y$ leaves $r$ unchanged. Changing to equivalent units, such as kilometres to metres, also leaves it unchanged.
+
+<!-- Explain the numerator first: pairs above both means or below both means
+contribute positive products. If either variable is constant, r is undefined.
+Avoid universal thresholds for what counts as a meaningful association. -->
+
+## Pearson Correlation: Worked Example
+
+For the five trainees, $\bar{x}=3$ sessions and $\bar{y}=60$ points. For trainee A, the product of deviations is $(-2)(-8)=16$.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Trainee} & $x_i-\bar x$ & $y_i-\bar y$ & \textbf{Product} \\
+\midrule
+A & $-2$ & $-8$ & 16 \\
+B & $-1$ & $-2$ & 2 \\
+C & 0 & $-5$ & 0 \\
+D & 1 & 7 & 7 \\
+E & 2 & 8 & 16 \\
+\midrule
+\textbf{Sum of products} & & & \textbf{41} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+Using the sums of squared deviations (10 and 206),
+$r=41/\sqrt{10\times206}\approx 0.90$.
+
+<!-- Invite participants to explain why C contributes zero to the numerator.
+Its score can still affect the denominator. -->
+
+## Interpretation of Correlation
+
+**Report.** In these five training records, attendance and post-test score showed a positive linear association ($r=0.90$).
+
+Before using a correlation in a report, check:
+
+- **Form.** Could a straight line miss a curve or subgroup pattern?
+- **Influence.** Does the association change substantially when an unusual point is checked?
+- **Coverage.** Which people, places and periods do the data represent?
+
+**Question.** Does $r=0.90$ mean that each additional session is associated with 0.90 more points?
+
+<!-- Answer: No. Correlation has no units. A regression slope expresses
+the fitted score difference per additional session. Five cases are for teaching,
+so avoid presenting the number as a stable population finding. -->
+
+## Rank Correlation
+
+**Spearman's correlation** is Pearson correlation calculated on ranks. It summarizes association when higher values of one variable generally go with higher or lower values of the other, even if the pattern is curved.
+
+**Example.** Residents rate satisfaction and perceived service quality on ordered categories from low to high. Use ranks, with average ranks for ties.
+
+**Question.** Would ranking the values reveal the U-shaped pattern from the earlier slide as a strong association?
+
+<!-- Answer: No. A U-shaped pattern decreases and then increases. Rank
+correlation targets a consistently increasing or decreasing pattern. Inspect
+the plot and consider a model that allows curvature. -->
+
+## Simple Linear Regression
+
+Simple linear regression fits a line for the **average outcome** associated with each predictor value.
+
+$$
+\hat y=b_0+b_1x.
+$$
+
+- $y$ is the outcome: **post-test score** in points.
+- $x$ is the predictor: **sessions attended**.
+- $b_1$ is the fitted change in score, in **points per additional session**.
+- $b_0$ is the fitted score at $x=0$, if that value is relevant and supported by the data.
+
+Correlation treats both variables symmetrically. Regression assigns one variable as the outcome.
+
+## Least Squares
+
+The **residual** is the vertical difference between an observed value and its fitted value. Least squares chooses the line that minimizes the sum of squared residuals.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[x=1.62cm,y=.139cm,font=\scriptsize]
+\draw[->,gray!85] (.6,46) -- (5.45,46) node[right] {Sessions};
+\draw[->,gray!85] (.6,46) -- (.6,73) node[above] {Score};
+\foreach \y in {50,55,60,65,70}{
+  \draw[gray!20] (.6,\y)--(5.23,\y);
+  \node[left] at (.6,\y) {\y};
+}
+\foreach \x in {1,...,5}{\node[below] at (\x,46) {\x};}
+\draw[deckblue,thick] (1,51.8)--(5,68.2);
+\foreach \x/\y/\fit in {1/52/51.8,2/58/55.9,3/55/60,4/67/64.1,5/68/68.2}{
+  \draw[deckorange,thick] (\x,\y)--(\x,\fit);
+  \fill[deckteal] (\x,\y) circle (3pt);
+}
+\node[anchor=west,text=deckorange] at (3.05,56.8) {Residual};
+\end{tikzpicture}
+\end{center}
+```
+
+**Question.** Is the residual for the trainee who attended three sessions positive or negative?
+
+<!-- Answer: Negative. The observed score is 55, below the fitted score of 60.
+Ask participants to point to the vertical gap. -->
+
+## Fitting the Regression Line
+
+Use the quantities already calculated for Pearson's $r$.
+
+$$
+\begin{aligned}
+b_1
+&=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum(x_i-\bar{x})^2}
+=\frac{41}{10}=4.1,\\[4pt]
+b_0&=\bar{y}-b_1\bar{x}=60-4.1(3)=47.7.
+\end{aligned}
+$$
+
+The fitted line is $\widehat{\text{score}}=47.7+4.1(\text{sessions})$.
+
+**Interpretation.** One additional session is associated with a **4.1-point higher fitted score** in these data. The trainees attended one to five sessions, so the intercept at zero is outside the observed range.
+
+<!-- Board check: At the mean x of 3, the fitted value equals the mean y of 60.
+This is a property of least squares with an intercept. Take the break here. -->
+
+## Fitted Values and Residuals
+
+For a trainee who attended four sessions:
+
+$$
+\text{Fitted score}=47.7+4.1(4)=64.1.
+$$
+
+The recorded score was $67$, so the residual is $67-64.1=+2.9$ points.
+
+- The **fitted value** is a model-based estimate of the average score at that attendance.
+- The **residual** shows how far this trainee's recorded score is above or below the fitted value.
+
+**Question.** Would the same line support a prediction for someone attending 15 sessions?
+
+<!-- Answer: The formula gives 109.2, above the 100-point maximum.
+Fifteen is far outside the observed range of one to five. Use the
+example to show why plausible predictions require more than substitution. -->
+
+## Coefficient of Determination
+
+$R^2$ is the fraction of the observed variation in the outcome around its mean accounted for by the fitted model, for ordinary least squares with an intercept.
+
+For a simple linear regression with an intercept:
+
+$$
+R^2=r^2=\frac{41^2}{10\times206}\approx 0.816.
+$$
+
+**Interpretation.** The fitted line accounts for about **82% of the variation in scores among these five trainees**.
+
+**Question.** Does that mean 82% of participants scored higher because of training?
+
+<!-- Answer: No. The denominator is measured score variation in this sample,
+not people. R-squared neither estimates a causal effect nor guarantees
+accurate prediction in another group. Use unrounded r when computing r squared. -->
+
+## Residual Checks
+
+Plot residuals against fitted values and check cases with unusual predictor values.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.40cm,font=\scriptsize]
+\foreach \dx/\paneltitle in {0/{Scattered around zero},7.8/{Curved pattern},15.6/{Widening spread}}{
+  \begin{scope}[xshift=\dx*.49cm]
+    \draw[->,gray!80] (0,0)--(6.3,0);
+    \draw[gray!55] (0,-2.25)--(0,2.43);
+    \node[left] at (0,0) {0};
+    \node[text=deckblue,font=\small\bfseries] at (3.1,3) {\paneltitle};
+  \end{scope}
+}
+\node[rotate=90,anchor=south] at (-.40,.3) {Residual};
+\node[anchor=north] at (10.9,-2.2) {Fitted value};
+\foreach \x/\y in {.65/.60,1.36/-.82,2.05/.18,2.73/1.02,3.43/-.70,4.17/.53,4.88/-1.0,5.52/.30}{
+  \fill[deckteal] (\x,\y) circle (2.3pt);
+}
+\begin{scope}[xshift=3.822cm]
+\foreach \x/\y in {.65/1.6,1.36/.55,2.05/-.60,2.73/-1.16,3.43/-.90,4.17/-.45,4.88/.55,5.52/1.7}{
+  \fill[deckorange] (\x,\y) circle (2.3pt);
+}
+\end{scope}
+\begin{scope}[xshift=7.644cm]
+\foreach \x/\y in {.65/.10,1.36/-.16,2.05/.38,2.73/-.62,3.43/.93,4.17/-1.15,4.88/1.82,5.52/-2.0}{
+  \fill[deckorange] (\x,\y) circle (2.3pt);
+}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+```
+
+- **Curvature** suggests the line misses a systematic pattern.
+- **Widening spread** signals changing residual variability. Standard errors should account for it.
+- **Unusual cases** may be valid. Verify them and check how much they affect the fit.
+
+<!-- These are schematic patterns, not plots of the five trainees.
+A visually acceptable plot does not establish causality or prove independence. -->
+
+## Multiple Linear Regression
+
+Multiple regression describes the association between an outcome and a predictor **at the same values of the other variables in the model**.
+
+**Example.** In a larger observational study, include the baseline test score:
+
+$$
+\widehat{\text{post-test score}}=
+b_0+b_1(\text{sessions})+b_2(\text{baseline score}).
+$$
+
+If $b_1=2.0$, one additional session is associated with a **2-point higher fitted post-test score among trainees with the same baseline score**.
+
+**Question.** What else could differ between trainees who attend more and fewer sessions?
+
+<!-- Answer: Availability, motivation, education, travel cost, prior training,
+and other unmeasured differences. Adjustment only covers the included variables
+as measured and modelled. Avoid comparing coefficients across the five-trainee
+example and this distinct larger study as if they came from the same dataset. -->
+
+## Regression Estimates and Standard Errors
+
+A coefficient's **standard error** describes the estimated sampling variability of the coefficient. Report it or a confidence interval alongside the estimate.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Predictor} & \textbf{Estimate} & \textbf{SE} & \textbf{Approx. 95\% CI} \\
+\midrule
+Sessions attended & 2.0 & 0.8 & 0.4 to 3.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Report.** In this illustrative study of 120 trainees, each additional session was associated with **2.0 more post-test points**, adjusted for baseline score (approximate 95% CI: 0.4 to 3.6).
+
+**Question.** Would a narrow interval settle whether attendance caused the difference?
+
+<!-- Answer: No. It describes statistical precision under the analysis assumptions.
+Confounding can remain even when the interval is narrow. If asked, the illustrative
+interval uses estimate ± 1.96 × SE. Analysis of clustered or complex survey data
+requires standard errors that account for the design. -->
+
+## Confounding and Causal Interpretation
+
+A **confounder** can affect both the predictor and the outcome, creating or changing the observed association.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small,
+  item/.style={rounded corners=3pt,fill=deckblue!8,draw=deckblue!45,
+               minimum height=.68cm,inner xsep=10pt}]
+\node[item] (prior) at (0,1.75) {Prior knowledge};
+\node[item] (attendance) at (-3.25,0) {Sessions attended};
+\node[item] (score) at (3.25,0) {Post-test score};
+\draw[->,deckblue,thick] (prior.south west)--(attendance.north);
+\draw[->,deckblue,thick] (prior.south east)--(score.north);
+\draw[->,deckteal,thick,dashed] (attendance.east)--(score.west)
+  node[midway,below] {Effect under study};
+\end{tikzpicture}
+\end{center}
+```
+
+If we randomly choose who receives a training offer, comparing the two
+groups helps us estimate the **effect of being offered training**.
+
+<!-- Diagram shows a plausible mechanism, not evidence that the arrows exist.
+If attendance remains voluntary, assignment to an offer is distinct from actual
+attendance. Keep the main wording “associated with” for observational results. -->
+
+## Applied Exercise: Commute and Absence
+
+A school survey models **days absent last month** against **one-way distance to school** in kilometres. The observed distances range from 1 to 8 km.
+
+$$
+\widehat{\text{days absent}}
+=1.0+0.50(\text{distance in km}),
+\qquad R^2=0.36.
+$$
+
+Work in pairs:
+
+1. Interpret the slope in the language of a district education brief.
+2. A pupil living 6 km away missed 5 days. Find the fitted value and residual.
+3. What does $R^2=0.36$ tell us? Would the fitted line establish that moving a pupil closer to school would reduce absence?
+
+<!-- Answer: Each additional kilometre is associated with 0.50 more fitted
+absence days last month. At 6 km, fitted absence is 4 days and the residual is
++1 day. The model accounts for 36% of the observed variation in absence.
+Distance may be related to transport access, household resources or school
+choice. The data do not identify the effect of moving a pupil closer. -->
+
+## Reporting Correlation and Regression
+
+- **Correlation.** Report the direction, magnitude and form of the association.
+- **Regression.** Name the outcome, quantify the slope in its units, and state any adjustments.
+- **Fit and precision.** Check the residuals and report uncertainty where appropriate.
+- **Interpretation.** Match the strength of the claim to the research design.

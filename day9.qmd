@@ -1,0 +1,589 @@
+---
+title: "Test of Hypothesis"
+author: "Md Rasel Biswas"
+institute: "Assistant Professor, IASDS, University of Dhaka"
+date: ""
+format:
+  beamer:
+    aspectratio: 169
+    fontsize: 11pt
+    theme: default
+    colortheme: default
+    pdf-engine: pdflatex
+    slide-level: 2
+    keep-tex: true
+    toc: false
+    incremental: false
+    navigation: empty
+    classoption: [t]
+header-includes:
+  - |
+    \usepackage{amsmath,amssymb,booktabs,tikz}
+    \usetikzlibrary{arrows.meta,positioning,calc}
+    \definecolor{lectureblue}{HTML}{183B56}
+    \definecolor{lectureteal}{HTML}{167D8D}
+    \definecolor{lecturepale}{HTML}{EDF5F7}
+    \setbeamercolor{structure}{fg=lectureteal}
+    \setbeamercolor{title}{fg=lectureblue}
+    \setbeamercolor{frametitle}{fg=lectureblue}
+    \setbeamercolor{normal text}{fg=black,bg=white}
+    \setbeamercolor{block title}{fg=lectureblue,bg=lecturepale}
+    \setbeamercolor{block body}{fg=black,bg=lecturepale!45}
+    \setbeamerfont{frametitle}{size=\large,series=\bfseries}
+    \setbeamertemplate{navigation symbols}{}
+    \setbeamertemplate{footline}{\hfill\usebeamercolor[fg]{structure}\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{5mm}\vspace{3mm}}
+    \setbeamersize{text margin left=8mm,text margin right=8mm}
+    \setlength{\emergencystretch}{2em}
+    \tikzset{lecturebox/.style={draw=lectureblue!70,fill=lecturepale,rounded corners=2pt,align=center,inner sep=5pt},lecturearrow/.style={-{Stealth[length=2mm]},draw=lectureblue,thick}}
+---
+
+
+
+## Point and Interval Estimates
+
+<!--
+Faithful conversion of the supplied 21-slide Test-Hypothesis.ppt.
+The original author attribution, examples, numerical values, equations,
+diagram content, and both exercises are retained. Crowded slides are split.
+Original-slide references below provide a source-to-output content map.
+
+Editorial clarifications:
+* Confidence refers to repeated-sampling coverage, not a probability that
+  a fixed parameter lies in an already-observed frequentist interval.
+* Sampling-distribution standard deviations are called standard errors.
+* The original large-sample z approximations are retained and labelled.
+* "Accept H0" is expressed as "do not reject H0" throughout.
+* In the catsup example, 0.5 is described as a sample standard deviation.
+  Its worked z calculation therefore uses s as a large-sample approximation.
+* Nonrejection does not establish that the process is in control.
+* Parameter values under H0 are denoted mu_0 and pi_0, and the pooled
+  proportion p_c is explicitly defined. The original formulas are unchanged
+  in mathematical meaning.
+
+Render: quarto render Test-Hypothesis.qmd --to beamer
+Requires Quarto and a LaTeX distribution with Beamer and TikZ.
+All diagrams are editable TikZ within this file; no external assets or R
+packages are required. Original slides contain no substantive speaker notes.
+-->
+
+<!-- Original slide 2: definition and examples of point estimates. -->
+
+**Point estimation:** A point estimate is one value (a point) that is used to estimate a population parameter.
+
+Examples of point estimates include:
+
+- The sample mean.
+- The sample standard deviation.
+- The sample variance.
+- The sample proportion.
+
+## Point Estimation: Example
+
+<!-- Original slide 2: complete machine example. -->
+
+The number of defective items produced by a machine was recorded for five randomly selected hours during a 40-hour work week.
+
+The observed numbers of defective items were:
+
+$$
+12,\quad 4,\quad 7,\quad 14,\quad 10.
+$$
+
+The sample mean is
+
+$$
+\bar{x}=\frac{12+4+7+14+10}{5}=9.4.
+$$
+
+Thus, a **point estimate of the hourly mean number of defective items is 9.4**.
+
+## Point and Interval Estimates
+
+<!-- Original slide 3. -->
+
+**Interval estimation:** An interval estimate gives a range of plausible values for a population parameter, together with a specified confidence level.
+
+The interval used to estimate the population parameter is called a **confidence interval**.
+
+Two confidence levels used extensively are **95%** and **99%**.
+
+The confidence level describes how often the interval-construction method would capture the true parameter over repeated samples.
+
+## Interval Estimates
+
+<!-- Original slide 4: both coverage and sampling-distribution statements. -->
+
+A **95% confidence interval** means that about 95% of similarly constructed intervals, over repeated samples, will contain the parameter being estimated.
+
+When the sampling distribution of the sample mean is normal, or approximately normal:
+
+- About **95% of sample means**, for a specified sample size, lie within **1.96 standard errors** of the population mean.
+- About **99% of sample means**, for a specified sample size, lie within **2.58 standard errors** of the population mean.
+
+Here, a standard error is the standard deviation of the sampling distribution of the sample mean.
+
+## Standard Error of the Sample Mean
+
+<!-- Original slide 5. -->
+
+The **standard error of the sample mean** is the standard deviation of the sampling distribution of the sample mean.
+
+For independent observations, it is computed by
+
+$$
+\sigma_{\bar X}=\frac{\sigma}{\sqrt{n}}.
+$$
+
+Here:
+
+- $\sigma_{\bar X}$ is the standard error of the sample mean.
+- $\sigma$ is the standard deviation of the population.
+- $n$ is the size of the sample.
+
+## Estimating the Standard Error
+
+<!-- Original slide 6. -->
+
+If $\sigma$ is not known, the standard deviation of the sample, designated $s$, is used to estimate the population standard deviation.
+
+The estimated standard error then becomes
+
+$$
+s_{\bar X}=\frac{s}{\sqrt{n}}.
+$$
+
+The large-sample methods in this lecture use this estimate when **$n\geq 30$** and the normal approximation is reasonable.
+
+## 95% and 99% Confidence Intervals for $\mu$
+
+<!-- Original slide 7. -->
+
+When $n\geq 30$ and a normal approximation is appropriate, the following large-sample confidence intervals for $\mu$ use $s$ to estimate $\sigma$.
+
+**95% confidence interval for the population mean:**
+
+$$
+\bar{x}\pm 1.96\frac{s}{\sqrt{n}}.
+$$
+
+**99% confidence interval for the population mean:**
+
+$$
+\bar{x}\pm 2.58\frac{s}{\sqrt{n}}.
+$$
+
+## General Confidence Intervals for $\mu$
+
+<!-- Original slide 8. -->
+
+In general, the large-sample confidence interval for the mean is computed by
+
+$$
+\boxed{\bar{x}\pm z_{1-\alpha/2}\frac{s}{\sqrt{n}}}.
+$$
+
+- $100(1-\alpha)\%$ is the confidence level.
+- $z_{1-\alpha/2}$ is the corresponding positive standard normal critical value (also denoted $Z$).
+- $s/\sqrt{n}$ is the estimated standard error.
+
+If the population standard deviation $\sigma$ is known, replace $s$ by $\sigma$.
+
+## Confidence Interval: Students' Working Hours
+
+<!-- Original slide 9: full scenario and point estimate. -->
+
+The Dean of the Business School wants to estimate the mean number of hours worked per week by students.
+
+A sample of **49 students** showed a mean of **24 hours**, with a standard deviation of **4 hours**.
+
+$$
+n=49,\qquad \bar{x}=24,\qquad s=4.
+$$
+
+The **point estimate is 24 hours**, the sample mean.
+
+We want a **95% confidence interval** for the mean number of hours worked per week by the students.
+
+## Confidence Interval: Calculation and Limits
+
+<!-- Original slide 9: calculation and explanation of both endpoints. -->
+
+The large-sample 95% confidence interval is
+
+$$
+\begin{aligned}
+\bar{x}\pm 1.96\frac{s}{\sqrt{n}}
+&=24\pm 1.96\left(\frac{4}{7}\right)\\
+&=24\pm 1.12\\
+&=(22.88,\ 25.12)\text{ hours}.
+\end{aligned}
+$$
+
+The endpoints of the confidence interval are called the **confidence limits**.
+
+- **Lower confidence limit:** 22.88 hours.
+- **Upper confidence limit:** 25.12 hours.
+
+## What Is a Hypothesis?
+
+<!-- Original slide 10. -->
+
+A **hypothesis** is a statement about the value of a population parameter, developed for the purpose of testing.
+
+**Examples of hypotheses:**
+
+- The mean monthly income for system analysts is **\$3,625**.
+- **Twenty percent** of all juvenile offenders are caught and sentenced to prison.
+
+These are statements to be tested using sample evidence.
+
+## What Is Hypothesis Testing?
+
+<!-- Original slide 11. -->
+
+**Hypothesis testing** is a procedure, based on sample evidence and probability theory, used to determine whether:
+
+- The evidence is compatible with the null hypothesis, so it **should not be rejected**; or
+- The evidence is sufficiently inconsistent with the null hypothesis, so it **should be rejected**.
+
+Not rejecting the null hypothesis does not prove that it is true.
+
+## Terminology: Hypotheses and Significance
+
+<!-- Original slide 12: first three definitions. -->
+
+**Null hypothesis, $H_0$:** A statement about the value of a population parameter that we want to test using sample information.
+
+**Alternative hypothesis, $H_1$:** A competing statement about the value of the population parameter, different from the null hypothesis.
+
+**Level of significance, $\alpha$:** The probability of rejecting the null hypothesis when it is actually true, for a test calibrated at that level.
+
+## Terminology: Errors and Test Decisions
+
+<!-- Original slide 12: remaining four definitions. -->
+
+**Type I error:** Rejecting the null hypothesis when it is actually true.
+
+**Type II error:** Not rejecting the null hypothesis when it is actually false.
+
+**Test statistic:** A value determined from sample information, used to decide whether or not to reject the null hypothesis.
+
+**Critical value:** A dividing point between the region where the null hypothesis is rejected and the region where it is not rejected.
+
+## Court Analogy: Evidence and a Decision
+
+<!-- Original slide 13: upper portion of the court diagram. -->
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[lecturebox,minimum width=4cm] (court) at (0,0) {Court: assassination case};
+\node[lecturebox,minimum width=3cm] (accused) at (0,-.9) {Accused};
+\node[lecturebox] (guilty) at (-4,-.9) {Guilty};
+\node[lecturebox] (innocent) at (4,-.9) {Not guilty};
+\node[lecturebox,minimum width=3cm] (judge) at (0,-1.8) {Judge};
+\node[lecturebox,minimum width=3cm] (basis) at (0,-2.95) {Basis:\\Witness evidence\\Law};
+\node[lecturebox] (sample) at (4,-2.95) {Sample information};
+\node[lecturebox,minimum width=3cm] (decision) at (0,-4.15) {Judge's decision};
+\node[lecturebox] (punished) at (-4,-4.15) {Punished};
+\node[lecturebox] (notpunished) at (4,-4.15) {Not punished};
+\draw[lecturearrow] (court)--(accused);
+\draw[lectureblue] (guilty)--(accused)--(innocent);
+\draw[lecturearrow] (accused)--(judge);
+\draw[lecturearrow] (judge)--(basis);
+\draw[lectureblue] (basis)--(sample);
+\draw[lecturearrow] (basis)--(decision);
+\draw[lecturearrow] (decision)--(punished);
+\draw[lecturearrow] (decision)--(notpunished);
+\end{tikzpicture}
+\end{center}
+```
+
+## Court Analogy: Correct Decisions and Errors
+
+<!-- Original slide 13: all four lower branches and error-control labels. -->
+
+In this analogy, let **$H_0$: the accused is not guilty**.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[lecturebox] (decision) at (0,0) {Judge's decision};
+\node[lecturebox,minimum width=3cm] (p) at (-3.7,-.8) {Punished\\Reject $H_0$};
+\node[lecturebox,minimum width=3cm] (np) at (3.7,-.8) {Not punished\\Do not reject $H_0$};
+\node[lecturebox,text width=2.3cm,anchor=north,minimum height=1.9cm] (pc) at (-5.4,-1.9) {Actually guilty\\Correct\\O.K.};
+\node[lecturebox,text width=2.6cm,anchor=north,minimum height=1.9cm] (pe) at (-1.9,-1.9) {Actually not guilty\\Not correct\\\textbf{Type I error}};
+\node[lecturebox,text width=2.6cm,anchor=north,minimum height=1.9cm] (npc) at (1.9,-1.9) {Actually not guilty\\Correct\\O.K.};
+\node[lecturebox,text width=2.3cm,anchor=north,minimum height=1.9cm] (npe) at (5.4,-1.9) {Actually guilty\\Not correct\\\textbf{Type II error}};
+\draw[lecturearrow] (decision)--(p);
+\draw[lecturearrow] (decision)--(np);
+\draw[lecturearrow] (p.south)--(-3.7,-1.55)-|(pc.north);
+\draw[lecturearrow] (p.south)--(-3.7,-1.55)-|(pe.north);
+\draw[lecturearrow] (np.south)--(3.7,-1.55)-|(npc.north);
+\draw[lecturearrow] (np.south)--(3.7,-1.55)-|(npe.north);
+\end{tikzpicture}
+\end{center}
+```
+
+- **Type I error:** Fix its probability at a small level ($\alpha$).
+- **Type II error:** Seek to minimize its probability, for example by obtaining more information while holding $\alpha$ fixed.
+
+## Hypothesis Testing: The Procedure
+
+<!-- Original slide 14: all five boxes and both decision branches. -->
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[lecturebox,text width=10.8cm] (s1) at (0,0) {Step 1: State the null and alternative hypotheses};
+\node[lecturebox,text width=10.8cm] (s2) at (0,-.85) {Step 2: Select a level of significance};
+\node[lecturebox,text width=10.8cm] (s3) at (0,-1.7) {Step 3: Identify the test statistic};
+\node[lecturebox,text width=10.8cm] (s4) at (0,-2.55) {Step 4: Formulate a decision rule};
+\node[lecturebox,text width=10.8cm] (s5) at (0,-3.4) {Step 5: Take a sample and arrive at a decision};
+\node[lecturebox,text width=4.8cm] (no) at (-3.3,-4.55) {Do not reject the null hypothesis};
+\node[lecturebox,text width=5.6cm] (yes) at (3.1,-4.55) {Reject the null hypothesis\\in favour of the alternative};
+\draw[lecturearrow] (s1)--(s2);
+\draw[lecturearrow] (s2)--(s3);
+\draw[lecturearrow] (s3)--(s4);
+\draw[lecturearrow] (s4)--(s5);
+\draw[lecturearrow] (s5.south)--++(0,-.25)-|(no.north);
+\draw[lecturearrow] (s5.south)--++(0,-.25)-|(yes.north);
+\end{tikzpicture}
+\end{center}
+```
+
+## One-Tailed Tests of Significance
+
+<!-- Original slide 15: one-tailed definition and income example. -->
+
+A test is **one-tailed** when the critical region is on one side of the probability curve of the test statistic.
+
+The side depends on $H_1$, which specifies a direction.
+
+**Example:**
+
+- $H_0$: The average incomes of females and males are equal.
+- $H_1$: The average income of females is greater than that of males.
+
+$$
+H_0:\mu_F=\mu_M
+\qquad\text{versus}\qquad
+H_1:\mu_F>\mu_M.
+$$
+
+## Two-Tailed Tests of Significance
+
+<!-- Original slide 15: two-tailed definition and income example. -->
+
+A test is **two-tailed** when the critical region is on both sides of the probability curve of the test statistic.
+
+No direction is specified by $H_1$.
+
+**Example:**
+
+- $H_0$: The average incomes of females and males are equal.
+- $H_1$: The average income of females is not equal to that of males.
+
+$$
+H_0:\mu_F=\mu_M
+\qquad\text{versus}\qquad
+H_1:\mu_F\ne\mu_M.
+$$
+
+## Testing a Population Mean: Known $\sigma$
+
+<!-- Original slide 16. -->
+
+When testing a population mean using a **large sample**, with the **population standard deviation known**, the test statistic is
+
+$$
+\boxed{z=\frac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}}.
+$$
+
+Here, $\mu_0$ is the population mean specified under $H_0$.
+
+The statistic is compared with the standard normal distribution under the null hypothesis, using the large-sample normal approximation.
+
+## Population Mean Test: Fries' Catsup
+
+<!-- Original slide 17: original example, values and question retained. -->
+
+The processors of Fries' Catsup indicate on the label that each bottle contains **16 ounces** of catsup.
+
+A sample of **36 bottles** is selected hourly, and the contents are weighed. Last hour, a sample of 36 bottles had a **mean weight of 16.12 ounces**, with a **standard deviation of 0.5 ounces**.
+
+At the **0.05 significance level**, is the process out of control?
+
+For this example, the question is whether the population mean fill differs from 16 ounces. Since 0.5 is the sample standard deviation, the calculation uses the lecture's large-sample $z$ approximation with $s$ replacing $\sigma$.
+
+## Fries' Catsup: Hypotheses and Test Statistic
+
+<!-- Original slide 18: steps 1--3. -->
+
+**Step 1: State the null and alternative hypotheses.**
+
+$$
+H_0:\mu=16\qquad\text{versus}\qquad H_1:\mu\ne16.
+$$
+
+**Step 2: Set the level of significance.** Use $\alpha=0.05$.
+
+**Step 3: Decide on the test statistic.**
+
+$$
+z=\frac{\bar{x}-\mu_0}{\sigma/\sqrt n}
+\quad\text{if }\sigma\text{ is known};\qquad
+z\approx\frac{\bar{x}-\mu_0}{s/\sqrt n}
+\quad\text{here}.
+$$
+
+## Fries' Catsup: Decision Rule and Calculation
+
+<!-- Original slide 18: steps 4--5. -->
+
+**Step 4: State the decision rule.**
+
+For this two-tailed test at $\alpha=0.05$, the critical values are $-1.96$ and $1.96$.
+
+Do not reject $H_0$ if $-1.96<z<1.96$; reject $H_0$ otherwise.
+
+**Step 5: Compute the value of the test statistic.**
+
+$$
+z=\frac{16.12-16}{0.5/\sqrt{36}}
+=\frac{0.12}{0.5/6}
+=\boxed{1.44}.
+$$
+
+## Fries' Catsup: Decision and Interpretation
+
+<!-- Original slide 18: step 6, with nonrejection interpreted correctly. -->
+
+**Step 6: Decide on $H_0$.**
+
+$H_0$ is **not rejected**, because the test statistic $1.44$ lies between the critical values $-1.96$ and $1.96$.
+
+At the 5% significance level, there is **insufficient evidence that the mean fill differs from 16 ounces**.
+
+Thus, this sample does not provide evidence that the process mean is out of control. It does not prove that the process is in control.
+
+## $p$-Value in Hypothesis Testing
+
+<!-- Original slide 19. -->
+
+The **$p$-value** is the probability, assuming that the null hypothesis is true, of obtaining a value of the test statistic **at least as extreme as the observed value**, in the direction or directions specified by $H_1$.
+
+- If the $p$-value is **smaller than or equal to** the significance level, $H_0$ is **rejected**.
+- If the $p$-value is **larger than** the significance level, $H_0$ is **not rejected**.
+
+$$
+p\leq\alpha:\ \text{reject }H_0;
+\qquad
+p>\alpha:\ \text{do not reject }H_0.
+$$
+
+## Frequently Used Test Statistics: Means
+
+<!-- Original slide 20: both mean-test formulas. -->
+
+**One population mean:** If $\sigma$ is unknown and the sample size is $n\geq30$, the large-sample approximation uses
+
+$$
+z=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}.
+$$
+
+**Equality of two population means:** For independent samples and $H_0:\mu_1=\mu_2$, the large-sample statistic is
+
+$$
+z=\frac{\bar{x}_1-\bar{x}_2}
+{\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}}.
+$$
+
+These formulas use a normal approximation. When population standard deviations are estimated, $t$ methods are also available.
+
+## Frequently Used Test Statistics: One Proportion
+
+<!-- Original slide 20: single-proportion formula. -->
+
+For a test concerning a **single population proportion**, with $H_0:\pi=\pi_0$,
+
+$$
+\boxed{z=\frac{p-\pi_0}
+{\sqrt{\dfrac{\pi_0(1-\pi_0)}{n}}}}.
+$$
+
+Here:
+
+- $p$ is the sample proportion.
+- $\pi_0$ is the hypothesized population proportion (also denoted $\pi$).
+- $n$ is the sample size.
+
+The normal approximation requires sufficiently large expected numbers in both outcome categories under $H_0$.
+
+## Frequently Used Test Statistics: Two Proportions
+
+<!-- Original slide 20: two-proportion formula and its pooled proportion. -->
+
+For a test concerning **two population proportions**, with independent samples and $H_0:\pi_1=\pi_2$,
+
+$$
+\boxed{z=\frac{p_1-p_2}
+{\sqrt{\dfrac{p_c(1-p_c)}{n_1}+\dfrac{p_c(1-p_c)}{n_2}}}}.
+$$
+
+The **pooled sample proportion** is
+
+$$
+p_c=\frac{x_1+x_2}{n_1+n_2}
+=\frac{n_1p_1+n_2p_2}{n_1+n_2},
+$$
+
+where $x_1,x_2$ are the numbers with the characteristic of interest. The normal approximation requires sufficiently large expected counts in both groups.
+
+## Exercise: Equality of Two Proportions
+
+<!-- Original slide 21: first household comparison. -->
+
+**Comparison 1: Households that eat paijam rice**
+
+```{=latex}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lrr}
+\toprule
+ & \textbf{Chittagong city} & \textbf{Dhaka city}\\
+\midrule
+Total sample households & 1,000 & 1,000\\
+Number that eat paijam rice & 600 & 550\\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Do the population proportions differ?**
+
+Test for equality of the two population proportions.
+
+## Exercise: Equality of Two Proportions
+
+<!-- Original slide 21: second household comparison. -->
+
+**Comparison 2: Households that eat paijam rice**
+
+```{=latex}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lrr}
+\toprule
+ & \textbf{Chittagong city} & \textbf{Dhaka city}\\
+\midrule
+Total sample households & 500 & 1,000\\
+Number that eat paijam rice & 300 & 500\\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Do the population proportions differ?**
+
+Test for equality of the two population proportions.

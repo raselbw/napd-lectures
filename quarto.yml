@@ -1,0 +1,62 @@
+project:
+  title: "Misc"
+  type: website
+  render:
+    - "*.qmd"
+  #output-dir: docs
+
+website:
+  title: "Misc"
+  description: "Misc things here"
+  #favicon: style/favicon-305.png
+  open-graph: true
+  twitter-card: true
+  page-navigation: true
+  #site-url: https://ast305.netlify.app # generates site map
+  #google-analytics:
+  #  tracking-id: "G-KPK3Y12ZVV"
+  #sidebar:
+format:
+  html:
+    theme:
+      light: [cosmo, style/shared.scss]
+      dark: [darkly, style/shared.scss]
+    toc: true
+    shift-heading-level-by: 0
+    footnotes-hover: true
+    code-copy: true
+    code-link: true
+    code-overflow: wrap
+    fig-align: center
+    link-external-icon: false
+    link-external-newwindow: true
+
+  beamer:
+    output-ext: "pdf"
+    theme: Boadilla #Antibes #Boadilla #CambridgeUS
+    slide-level: 3
+    #aspectratio: 169
+    toc: true
+    toc-title: "Lecture Outline"
+    #template-partials: 
+    #  - tex/toc.tex
+    #include-in-header: "tex/beamer.tex"
+    crossref: 
+      chapters: true
+
+#subtitle: (AST305) Lifetime Data Analysis I
+author: Md Rasel Biswas
+strip-comments: true
+html-math-method: mathjax
+#bibliography: ../style/library.bib
+#institute: ISRT, University of Dhaka
+#highlight-style: blue-pygments.theme
+number-sections: true
+number-depth: 2
+crossref:
+  chapters: true #cross-references should be sub-numbered by chapter
+pdf-engine: xelatex
+execute:
+  echo: false
+  fig-align: "center"
+  warning: false

@@ -1,0 +1,459 @@
+---
+title: "Measures of Dispersion"
+subtitle: "PGDDP 38 | Module 5, Day 6 | NAPD"
+author: "Md Rasel Biswas, Assistant Professor, IASDS, University of Dhaka"
+date: "1 December 2026"
+lang: en
+format:
+  beamer:
+    theme: Madrid
+    aspectratio: 169
+    fontsize: 12pt
+    slide-level: 2
+    pdf-engine: pdflatex
+    include-in-header:
+      text: |
+        \usepackage{booktabs,tikz}
+        \definecolor{deckblue}{HTML}{173B5E}
+        \setbeamercolor{structure}{fg=deckblue}
+        \setbeamercolor{frametitle}{fg=white,bg=deckblue}
+        \setbeamertemplate{navigation symbols}{}
+        \setbeamertemplate{footline}[frame number]
+---
+
+<!--
+FACILITATOR PLAN | about 100 minutes
+ 0–10   Same mean, different spread. Invite two interpretations before calculating.
+10–26   Range and IQR. Order the distances and locate the quartiles together.
+26–46   Mean deviation, variance and SD. Build the deviation columns on the board.
+46–56   Grouped data. Identify the midpoints and discuss what is lost by grouping.
+56–68   CV and choice of measure. Ask which comparison is relevant to the decision.
+68–76   Pair exercise on reporting spread. Ask each pair to give a one-sentence report.
+76–82   Draw sample pairs with replacement. Collect three means on the board.
+82–90   Build the sampling distribution and compare the spreads for n = 2 and n = 8.
+90–100  Define and estimate SE. End with the two-survey comparison.
+All figures are illustrative. A board and calculators are sufficient. Worked demonstrations
+appear on slides. Answers to audience questions are in source comments.
+Render with: quarto render PGDDP38_Day6_Dispersion_Beamer.qmd
+-->
+
+## Dispersion
+
+**Dispersion** describes how spread out observations are. Two groups with the same mean may differ considerably in their spread.
+
+**Example.** An agriculture office compares seed deliveries to five farmer groups in each area, in kilograms.
+
+- **Area A:** 46, 48, 50, 52, 54
+- **Area B:** 30, 40, 50, 60, 70
+
+Both areas average **50 kg** per group.
+
+**Question.** Which area gives groups more similar quantities? What would you check before calling either allocation fair?
+
+<!-- Answer: A has less spread. Fairness depends on allocation criteria, such
+as group size or cultivated area. Equal quantities may be intentional or inappropriate. -->
+
+## Range
+
+The **range** measures the distance from the smallest to the largest observed value.
+
+$$
+R=x_{\max}-x_{\min}.
+$$
+
+For seed deliveries, the ranges are **8 kg** in Area A and **40 kg** in Area B.
+
+**Question.** If the largest delivery in Area B changes from 70 to 90 kg, what happens to the range?
+
+<!-- Answer: It increases from 40 to 60 kg. The range uses only the two endpoints,
+so one large observation can move it substantially. -->
+
+## Interquartile Range
+
+The **interquartile range (IQR)** is the width of the interval from the first to the third quartile. It describes the spread of the middle half.
+
+$$
+\operatorname{IQR}=Q_3-Q_1.
+$$
+
+**Example.** Distances to a health facility, in kilometres, for seven villages:
+
+$$
+12,\quad \mathbf{14},\quad 16,\quad 19,\quad 22,\quad \mathbf{26},\quad 60.
+$$
+
+Using quartile positions $(n+1)/4$ and $3(n+1)/4$, $Q_1=14$, $Q_3=26$, and **IQR = 12 km**. For fractional positions, interpolate between neighbouring values. Software may use a different convention.
+
+**Question.** If the most remote village were 80 km away, would the IQR change here?
+
+<!-- Answer: No. The quartile positions remain 2 and 6 and their values
+stay the same. The range grows from 48 km to 68 km. The extreme distance
+is still important for planning access. -->
+
+## Mean Deviation from the Mean
+
+The **mean deviation** is the average absolute distance from the mean. Absolute values prevent negative and positive deviations from cancelling.
+
+$$
+\operatorname{MD}=\frac{\sum |x_i-\bar{x}|}{n}.
+$$
+
+**Example.** A mobile clinic recorded **18, 20, 22, 24 and 26** consultations on five outreach days. The mean was **22** per day.
+
+$$
+\operatorname{MD}=\frac{4+2+0+2+4}{5}=2.4\text{ consultations}.
+$$
+
+**Question.** What would we get by averaging the signed deviations from 22?
+
+<!-- Answer: Zero. Deviations from the arithmetic mean sum to zero. -->
+
+## Variance
+
+Variance measures spread using **squared deviations**. Squaring gives larger deviations more influence.
+
+$$
+s^2=\frac{\sum (x_i-\bar{x})^2}{n-1}.
+$$
+
+For the five clinic days, the squared deviations are **16, 4, 0, 4 and 16**.
+
+$$
+s^2=\frac{16+4+0+4+16}{5-1}=10
+\quad\text{(consultations squared)}.
+$$
+
+The $n-1$ denominator is used for the **sample variance**. When describing a complete population, use $N$ with deviations from the population mean.
+
+<!-- Teaching note: Once the sample mean is fitted, the deviations must sum to
+zero. Only n-1 can vary freely. For this example, treat the five days as a sample. -->
+
+## Standard Deviation
+
+The **standard deviation (SD)** is the square root of the variance. It expresses spread in the original units.
+
+$$
+s=\sqrt{s^2}=\sqrt{10}\approx 3.2\text{ consultations}.
+$$
+
+**Report.** Across the five sampled days, the mobile clinic averaged **22 consultations per day**, with an **SD of 3.2 consultations**.
+
+**Question.** Which measure would you report in units familiar to a clinic manager, variance or SD?
+
+<!-- Answer: SD. It is measured in consultations, the same units as the
+daily counts. It summarizes scatter and does not give the minimum or maximum. -->
+
+## Dispersion from Grouped Data
+
+Use class midpoints $m_i$ to represent the $f_i$ observations in each interval. Let $n=\sum f_i$ and $\bar{x}_g=\sum f_i m_i/n$.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Bus waiting time (minutes)} & \textbf{Passengers} & \textbf{Midpoint} \\
+\midrule
+0 to under 10  & 5  & 5  \\
+10 to under 20 & 10 & 15 \\
+20 to under 30 & 5  & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+$$
+s_g^2=\frac{\sum f_i(m_i-\bar{x}_g)^2}{n-1}
+=\frac{5(5-15)^2+5(25-15)^2}{19}.
+$$
+
+The estimated SD is **7.3 minutes**. The result is approximate because the individual waiting times are unknown.
+
+<!-- If asked: Grouped mean deviation is sum[f_i |m_i - xbar_g|]/n.
+Here the grouped mean is 15 minutes and the estimated MD is 5 minutes. -->
+
+## Coefficient of Variation
+
+The **coefficient of variation (CV)** expresses the SD as a percentage of the mean.
+
+$$
+\operatorname{CV}=\frac{s}{\bar{x}}\times100\%.
+$$
+
+**Example.** Compare monthly water use at two markets with different average consumption.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Market} & \textbf{Mean (m\textsuperscript{3})} & \textbf{SD (m\textsuperscript{3})} & \textbf{CV} \\
+\midrule
+A & 200 & 20 & 10\% \\
+B & 400 & 30 & 7.5\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** Which market varies more in cubic metres? Which varies more relative to its mean?
+
+<!-- Answer: B has greater absolute spread (SD 30 vs. 20); A has greater
+relative spread (CV 10% vs. 7.5%). Use the CV for measurements with a
+meaningful zero and avoid using it when the mean is near zero. -->
+
+## Choice of Dispersion Measure
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.55\linewidth}p{.32\linewidth}@{}}
+\toprule
+\textbf{Reporting purpose} & \textbf{Measure} \\
+\midrule
+Show the distance between observed extremes & Range \\
+Describe the middle half when some values are extreme & Median with $Q_1$, $Q_3$ or IQR \\
+Report spread around the mean in familiar units & Mean with SD \\
+Compare relative variation on a scale with a meaningful zero & CV \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+The reporting decision may also require a **count beyond a threshold**, such as the number of villages more than 30 km from a health facility.
+
+## Exercise
+
+A municipality records the hours without piped water in two neighbourhoods
+over the same five days.
+
+- **Neighbourhood A:** 2, 3, 4, 5, 6 hours
+- **Neighbourhood B:** 0, 1, 3, 7, 9 hours
+
+Both neighbourhoods averaged **4 hours without water per day**.
+
+1. For each neighbourhood, calculate the **range**, **interquartile range**,
+   **mean deviation from the mean**, **sample variance**, **sample standard
+   deviation**, and **coefficient of variation**. Use the quartile convention
+   shown earlier and divide by $n-1$ for the sample variance.
+2. Which neighbourhood had greater day-to-day variation? Use one of your
+   results to explain what the equal means conceal.
+<!--
+Answer key                         A          B
+Range (hours)                      4          9
+IQR (hours)                        3          7.5
+Mean deviation (hours)             1.2        3.2
+Sample variance (hours squared)    2.5       15
+Sample SD (hours)                  1.58       3.87
+CV                                39.5%      96.8%
+Days qualifying for a tanker       0          2
+
+Quartile positions are 1.5 and 4.5. For A, Q1 = 2.5 and Q3 = 5.5.
+For B, Q1 = 0.5 and Q3 = 8.0.
+
+Example report: Both neighbourhoods averaged four hours without water per
+day. B had greater day-to-day variation (SD 3.87 versus 1.58 hours) and
+qualified for a tanker on two of the five days. A qualified on none.
+-->
+
+
+## Repeated Sampling
+
+**Teaching example.** Five households report travel times of **10, 20, 30, 40 and 50 minutes** to a service centre. Treat these five as the whole population for this demonstration.
+
+Draw two households at random **with replacement**. Each draw has the same five equally likely choices, and the same household may be drawn twice.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  head/.style={font=\small\bfseries,text=deckblue},
+  box/.style={rounded corners=3pt, fill=deckblue!8, draw=deckblue!28,
+              minimum width=3.3cm, minimum height=.58cm,font=\small},
+  result/.style={box,minimum width=2.1cm,fill=deckblue,text=white}]
+\node[head] at (0,2.40) {Repeated draws};
+\node[head] at (4.05,2.40) {Travel times (min)};
+\node[head] at (7.60,2.40) {Sample mean (min)};
+\foreach \y/\i/\pair/\avg in {1.78/1/{20, 40}/30,1.03/2/{10, 20}/15,.28/3/{40, 50}/45}{
+  \node[box] (draw\i) at (0,\y) {Sample \i};
+  \node[box] (values\i) at (4.05,\y) {\pair};
+  \node[result] (mean\i) at (7.60,\y) {\avg};
+  \draw[->,deckblue,thick] (draw\i.east) -- (values\i.west);
+  \draw[->,deckblue,thick] (values\i.east) -- (mean\i.west);
+}
+\end{tikzpicture}
+\end{center}
+```
+
+**Question.** What is the population mean? Why do the three sample means differ?
+
+<!-- Answer: 30 minutes. The samples contain different combinations of travel
+times. These are three possible draws, not a list of all possible draws.
+Board activity: Ask three pairs to draw two slips with replacement and read
+out their means. Keep the same five slips for each pair. -->
+
+## Sampling Distribution of the Mean
+
+The **sampling distribution** gives the possible values of a statistic and their probabilities under a fixed sampling design.
+
+For two draws from five equally likely households, there are **25 equally likely ordered pairs**. Each pair contributes one mean.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[x=.225cm,y=10.7cm,font=\scriptsize]
+\draw[->] (7,0)--(54,0);
+\draw[->] (7,0)--(7,.23);
+\foreach \p/\label in {.05/5,.10/10,.15/15,.20/20}{
+  \draw[gray!28] (7,\p)--(53,\p);
+  \node[left] at (7,\p) {\label\%};
+}
+\foreach \x/\height in {10/.04,15/.08,20/.12,25/.16,30/.20,35/.16,40/.12,45/.08,50/.04}{
+  \fill[deckblue!75] (\x-1.6,0) rectangle (\x+1.6,\height);
+  \node[below] at (\x,0) {\x};
+}
+\node[anchor=south west] at (7,.205) {Probability};
+\node[below] at (30,-.040) {Sample mean (minutes)};
+\end{tikzpicture}
+\end{center}
+```
+
+**Question.** Why is a mean of 30 minutes more likely than a mean of 10 minutes?
+
+<!-- Answer: Five ordered pairs give mean 30, from (10,50) to (50,10).
+Only (10,10) gives mean 10. Thus the probabilities are 5/25 and 1/25.
+Emphasize: each bar describes means, not individual travel times. -->
+
+## Sampling Distribution and Sample Size
+
+Keep the same five households and the same sampling method. Change only the number of draws in each sample.
+
+```{=latex}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\begin{scope}[xshift=0cm,x=.112cm,y=10.7cm]
+\draw[->] (7,0)--(54,0);
+\draw[->] (7,0)--(7,.223);
+\node[font=\small\bfseries,text=deckblue] at (30,.263) {Sample size $n=2$};
+\node[anchor=south west] at (7,.208) {Probability};
+\draw[gray!28] (7,0.05)--(53,0.05); \node[left] at (7,0.05) {5\%};
+\draw[gray!28] (7,0.1)--(53,0.1); \node[left] at (7,0.1) {10\%};
+\draw[gray!28] (7,0.15)--(53,0.15); \node[left] at (7,0.15) {15\%};
+\draw[gray!28] (7,0.2)--(53,0.2); \node[left] at (7,0.2) {20\%};
+\draw[densely dashed,gray] (30,0)--(30,.21);
+\fill[deckblue!75] (8.750,0) rectangle (11.250,0.0400000);
+\fill[deckblue!75] (13.750,0) rectangle (16.250,0.0800000);
+\fill[deckblue!75] (18.750,0) rectangle (21.250,0.1200000);
+\fill[deckblue!75] (23.750,0) rectangle (26.250,0.1600000);
+\fill[deckblue!75] (28.750,0) rectangle (31.250,0.2000000);
+\fill[deckblue!75] (33.750,0) rectangle (36.250,0.1600000);
+\fill[deckblue!75] (38.750,0) rectangle (41.250,0.1200000);
+\fill[deckblue!75] (43.750,0) rectangle (46.250,0.0800000);
+\fill[deckblue!75] (48.750,0) rectangle (51.250,0.0400000);
+\node[below] at (10,0) {10};
+\node[below] at (20,0) {20};
+\node[below] at (30,0) {30};
+\node[below] at (40,0) {40};
+\node[below] at (50,0) {50};
+\node[below] at (30,-.039) {Sample mean (minutes)};
+\end{scope}
+\begin{scope}[xshift=6.0cm,x=.112cm,y=10.7cm]
+\draw[->] (7,0)--(54,0);
+\draw[->] (7,0)--(7,.223);
+\node[font=\small\bfseries,text=deckblue] at (30,.263) {Sample size $n=8$};
+\node[anchor=south west] at (7,.208) {Probability};
+\draw[gray!28] (7,0.05)--(53,0.05); \node[left] at (7,0.05) {5\%};
+\draw[gray!28] (7,0.1)--(53,0.1); \node[left] at (7,0.1) {10\%};
+\draw[gray!28] (7,0.15)--(53,0.15); \node[left] at (7,0.15) {15\%};
+\draw[gray!28] (7,0.2)--(53,0.2); \node[left] at (7,0.2) {20\%};
+\draw[densely dashed,gray] (30,0)--(30,.21);
+\fill[deckblue!75] (9.560,0) rectangle (10.440,0.0000026);
+\fill[deckblue!75] (10.810,0) rectangle (11.690,0.0000205);
+\fill[deckblue!75] (12.060,0) rectangle (12.940,0.0000922);
+\fill[deckblue!75] (13.310,0) rectangle (14.190,0.0003072);
+\fill[deckblue!75] (14.560,0) rectangle (15.440,0.0008448);
+\fill[deckblue!75] (15.810,0) rectangle (16.690,0.0020070);
+\fill[deckblue!75] (17.060,0) rectangle (17.940,0.0042291);
+\fill[deckblue!75] (18.310,0) rectangle (19.190,0.0080486);
+\fill[deckblue!75] (19.560,0) rectangle (20.440,0.0140160);
+\fill[deckblue!75] (20.810,0) rectangle (21.690,0.0225280);
+\fill[deckblue!75] (22.060,0) rectangle (22.940,0.0336384);
+\fill[deckblue!75] (23.310,0) rectangle (24.190,0.0468992);
+\fill[deckblue!75] (24.560,0) rectangle (25.440,0.0612864);
+\fill[deckblue!75] (25.810,0) rectangle (26.690,0.0752640);
+\fill[deckblue!75] (27.060,0) rectangle (27.940,0.0870400);
+\fill[deckblue!75] (28.310,0) rectangle (29.190,0.0949248);
+\fill[deckblue!75] (29.560,0) rectangle (30.440,0.0977024);
+\fill[deckblue!75] (30.810,0) rectangle (31.690,0.0949248);
+\fill[deckblue!75] (32.060,0) rectangle (32.940,0.0870400);
+\fill[deckblue!75] (33.310,0) rectangle (34.190,0.0752640);
+\fill[deckblue!75] (34.560,0) rectangle (35.440,0.0612864);
+\fill[deckblue!75] (35.810,0) rectangle (36.690,0.0468992);
+\fill[deckblue!75] (37.060,0) rectangle (37.940,0.0336384);
+\fill[deckblue!75] (38.310,0) rectangle (39.190,0.0225280);
+\fill[deckblue!75] (39.560,0) rectangle (40.440,0.0140160);
+\fill[deckblue!75] (40.810,0) rectangle (41.690,0.0080486);
+\fill[deckblue!75] (42.060,0) rectangle (42.940,0.0042291);
+\fill[deckblue!75] (43.310,0) rectangle (44.190,0.0020070);
+\fill[deckblue!75] (44.560,0) rectangle (45.440,0.0008448);
+\fill[deckblue!75] (45.810,0) rectangle (46.690,0.0003072);
+\fill[deckblue!75] (47.060,0) rectangle (47.940,0.0000922);
+\fill[deckblue!75] (48.310,0) rectangle (49.190,0.0000205);
+\fill[deckblue!75] (49.560,0) rectangle (50.440,0.0000026);
+\node[below] at (10,0) {10};
+\node[below] at (20,0) {20};
+\node[below] at (30,0) {30};
+\node[below] at (40,0) {40};
+\node[below] at (50,0) {50};
+\node[below] at (30,-.039) {Sample mean (minutes)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+```
+
+Both distributions are centred at **30 minutes**. With eight draws, sample means cluster more closely around 30.
+
+<!-- Teaching note: These are exact probabilities, not simulated histograms.
+Both panels use the same scales. More draws yield more possible means and
+concentrate probability near 30. Compare horizontal spread, not bar height. -->
+
+## Standard Error
+
+The **standard error of the mean** is the **standard deviation of its sampling distribution**.
+
+- **Population SD** measures how much individual travel times vary.
+- **SE of the mean** measures how much sample means vary from sample to sample.
+
+For $n$ independent draws from the same population:
+
+$$
+\operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt{n}}.
+$$
+
+In our five-household example, $\sigma=\sqrt{200}\approx14.1$ minutes. The SE is **10 minutes** for $n=2$ and **5 minutes** for $n=8$.
+
+<!-- Answer guide: Individual travel times have the same population SD in both
+cases. Averaging more observations reduces the spread of sample means. -->
+
+## Estimated Standard Error
+
+In practice, we usually have one sample and the population SD $\sigma$ is unknown. With independent observations from the same population, estimate the SE by $s/\sqrt{n}$.
+
+```{=latex}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Survey} & \textbf{Households} & \textbf{Sample SD (min)} & \textbf{Estimated SE (min)} \\
+\midrule
+A & 36  & 12 & $12/\sqrt{36}=2$ \\
+B & 144 & 12 & $12/\sqrt{144}=1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** Which sample mean is estimated more precisely? Which survey shows more spread among individual households?
+
+For stratified or clustered surveys, use an SE that accounts for the sampling design.
+
+<!-- Answer: Survey B has the smaller estimated SE. The observed spread
+among households is the same in both surveys (SD = 12 minutes). The SE
+quantifies sampling variation; it does not account for bias from a poor frame. -->

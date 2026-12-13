@@ -1,0 +1,307 @@
+---
+title: "Measures of Central Tendency"
+subtitle: "PGDDP 38 | Module 5, Day 5 | NAPD"
+author: "Md Rasel Biswas, Assistant Professor, IASDS, DU"
+date: "29 November 2026"
+lang: en
+format:
+  beamer:
+    theme: Madrid
+    aspectratio: 169
+    fontsize: 12pt
+    slide-level: 2
+    pdf-engine: pdflatex
+header-includes:
+  - |
+    ```{=latex}
+    \usepackage{booktabs}
+    \definecolor{deckblue}{HTML}{173B5E}
+    \setbeamercolor{structure}{fg=deckblue}
+    \setbeamercolor{frametitle}{fg=white,bg=deckblue}
+    \setbeamertemplate{navigation symbols}{}
+    \setbeamertemplate{footline}[frame number]
+    ```
+---
+
+<!--
+FACILITATOR PLAN | about 90 minutes
+ 0–8   Central tendency and the opening example. Invite two interpretations of “typical”.
+ 8–28  Arithmetic mean, median and mode. Work the first calculations together.
+28–40  Extreme values and choice of summary. Give pairs time to write a reporting sentence.
+40–52  Weighted mean. Ask for the denominator before calculating.
+52–67  Grouped arithmetic mean, median and modal class. Mark the median class on the board.
+67–78  Geometric mean. Walk through the budget example and check the starting and ending values.
+78–90  Reporting exercise and discussion. Leave a minute to hear one example from participants' work.
+Optional slides follow the core lecture. Use only if time permits.
+Answers to audience questions are in comments. For worked examples, model one step and
+invite the group to predict the next. A board and calculator are enough.
+Render with: quarto render PGDDP38_Day5_Central_Tendency_Beamer.qmd
+-->
+
+## Central Tendency
+
+A **measure of central tendency** summarizes the centre or a typical value of a dataset in one number or category.
+
+- **Mean:** The value per observation if the total were shared equally.
+- **Median:** The middle of the ordered observations.
+- **Mode:** The most frequent value or category.
+
+**Opening example.** Six completed residence certificate applications at a Union Parishad took **2, 3, 3, 4, 5 and 13 days** from submission to issue. What would you call a typical processing time?
+
+<!--
+Accept several answers initially. Some participants may suggest 3 or 4 days;
+others may calculate the mean. Revisit the distinction after calculating all three.
+The example concerns completed cases. The waiting time of pending cases is a separate question.
+-->
+
+## Arithmetic Mean
+
+Add the observations and divide by their number.
+
+$$
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+$$
+
+**Example.** The six applications took a total of 30 processing days counted across applications.
+
+$$
+\bar{x}=\frac{2+3+3+4+5+13}{6}=5\text{ days}.
+$$
+
+The mean uses every value. Multiplying **5 days per application** by **6 applications** gives the total of 30 case-days.
+
+## Median
+
+Order the numerical observations from smallest to largest.
+
+- **Odd number:** Take the middle observation.
+- **Even number:** Average the two middle observations.
+
+**Example.** In this ordered list of six processing times, the third and fourth values are 3 and 4.
+
+$$
+2,\quad 3,\quad \mathbf{3},\quad \mathbf{4},\quad 5,\quad 13
+\qquad
+\text{Median}=\frac{3+4}{2}=3.5\text{ days}.
+$$
+
+**Question.** Does a median of 3.5 days require a case that took exactly 3.5 days?
+
+<!-- Answer: No. Here 3.5 is halfway between the two middle observations. -->
+
+## Mode
+
+The **mode** is the value or category with the highest frequency.
+
+- For the six processing times, **3 days** occurs twice. Every other time occurs once.
+- The mode can also describe labels, such as **certificate type**.
+- Two or more values may tie for the highest frequency. Report the tie if it matters for the decision.
+
+**Question.** Of 40 enquiries, 24 concern residence certificates, 10 concern other certificates and 6 concern holding tax. What is the modal enquiry type?
+
+<!-- Answer: Residence certificates. It is the most frequent category (24 of 40 enquiries). -->
+
+## Extreme Values
+
+Suppose the longest case took **25 days** in place of 13. All other times stay the same.
+
+```{=latex}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Longest case} & \textbf{Mean} & \textbf{Median} & \textbf{Mode} \\
+\midrule
+13 days & 5 days & 3.5 days & 3 days \\
+25 days & 7 days & 3.5 days & 3 days \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Discuss.** Which measure would you lead with to describe a typical completed case? What might the manager still want to know?
+
+<!-- Answer: The median is a reasonable choice here because the long case does
+not move either middle position. Also mention the 25-day case and investigate the
+delay. The mean increases by (25 − 13)/6 = 2 days. -->
+
+## Weighted Arithmetic Mean
+
+A **weighted mean** gives each value a weight. When pooling group means, weight each mean by the group size to give each observation equal weight.
+
+$$
+\bar{x}_{w}=\frac{\sum w_i x_i}{\sum w_i}.
+$$
+
+```{=latex}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Union} & \textbf{Completed applications} & \textbf{Mean days} \\
+\midrule
+A & 80 & 4 \\
+B & 20 & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** What is the mean processing time across all 100 applications? What would averaging 4 and 9 measure?
+
+<!-- Answer: [80(4) + 20(9)]/100 = 5 days per application. The unweighted
+mean is 6.5 days and gives each union equal weight. It answers a different question. -->
+
+## Grouped Arithmetic Mean
+
+When only class intervals are available, use the class midpoint $m_i$ to represent the $f_i$ observations in that class.
+
+$$
+\bar{x}_{\mathrm{grouped}}\approx\frac{\sum f_i m_i}{\sum f_i}
+$$
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Days to issue} & \textbf{Frequency} & \textbf{Midpoint} & \textbf{Cumulative frequency} \\
+\midrule
+0 to under 5   & 4  & 2.5  & 4 \\
+5 to under 10  & 10 & 7.5  & 14 \\
+10 to under 15 & 5  & 12.5 & 19 \\
+15 to under 20 & 1  & 17.5 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+$$
+\frac{4(2.5)+10(7.5)+5(12.5)+1(17.5)}{20}
+=8.25\text{ days (estimate)}.
+$$
+
+## Grouped Median
+
+Use cumulative frequencies to find the class containing the halfway point. Interpolate within that class, treating observations as evenly spread across it.
+
+**Example.** Half of 20 is 10. The cumulative count rises from 4 to 14 in the **5 to under 10 days** class.
+
+$$
+\widehat{\operatorname{Median}}
+=L+\frac{n/2-C}{f}\,h
+=5+\frac{10-4}{10}\,(5)=8\text{ days}.
+$$
+
+$L$ is the lower class boundary, $C$ is the cumulative count before the class, $f$ is its frequency and $h$ is its width.
+
+**Question.** Can the table give the exact median of the original records?
+
+<!-- Answer: No. It locates the median class. The value 8 is an interpolation
+within that class, since the individual processing times are unavailable. -->
+
+## Modal Class
+
+With **equal-width** intervals, the **modal class** is the interval with the highest frequency.
+
+In the grouped processing-time table, **5 to under 10 days** contains **10 of 20** applications. It is the modal class.
+
+**Question.** Can we say which exact processing time occurred most often?
+
+<!-- Answer: No. We know the most frequent interval, but cannot recover the
+exact most frequent raw value. An interpolation formula can estimate a mode under
+extra assumptions; it is in the optional material. -->
+
+## Geometric Mean
+
+Use the **geometric mean** for successive positive factors that combine by multiplication.
+
+$$
+GM=(x_1x_2\cdots x_n)^{1/n}.
+$$
+
+**Example.** A project's allocation rises **20%** one year, then falls **20%** the next. The growth factors are 1.20 and 0.80.
+
+$$
+GM=(1.20\times0.80)^{1/2}\approx 0.9798.
+$$
+
+The constant equivalent annual change is about **$-2.0\%$**. An allocation of Tk 100 lakh becomes Tk 120 lakh and then Tk 96 lakh.
+
+<!-- Explain that factors are positive even when a percentage change is negative.
+The two changes use different bases. If time permits, ask how two years at about
+−2.02% reproduce the factor 0.96. -->
+
+## Choice of Measure
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.54\linewidth}p{.32\linewidth}@{}}
+\toprule
+\textbf{Reporting question} & \textbf{Measure} \\
+\midrule
+What is the average time per completed case? & Arithmetic mean \\
+What is the middle processing time when some cases take much longer? & Median \\
+Which enquiry type occurs most often? & Mode \\
+What constant annual rate reproduces the overall budget change? & Geometric mean of growth factors \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+State the **unit**, **period** and **cases included** alongside the summary.
+
+## Reporting Exercise
+
+Another Union Parishad reports these processing times for seven completed applications, in days:
+
+$$
+2,\quad 2,\quad 3,\quad 4,\quad 4,\quad 5,\quad 15.
+$$
+
+1. Find the mean, median and mode or modes.
+2. Write one sentence for an upazila review describing a typical case.
+3. What should the report say about applications still awaiting issue?
+
+---
+
+Answer: Mean = 35/7 = 5 days; median = 4 days; modes = 2 and 4 days.
+
+Example sentence: Among the seven completed applications reviewed, the median
+processing time was 4 days, and one application took 15 days.
+
+The figures describe completed cases. Report open cases separately, for example
+with the number pending and elapsed time as of the reporting date.
+
+---
+
+## Harmonic Mean
+
+For positive rates measured over **equal quantities**, the **harmonic mean** gives the combined rate.
+
+$$
+HM=\frac{n}{\sum_{i=1}^{n}1/x_i}.
+$$
+
+**Example.** A field team drives 30 km at 30 km/h and another 30 km at 60 km/h.
+
+$$
+\text{Combined speed}=\frac{60\text{ km}}{1+0.5\text{ hours}}=40\text{ km/h}.
+$$
+
+The arithmetic mean would apply to two speeds maintained for **equal times**.
+
+## Grouped Mode
+
+For equal-width classes with an interior modal class, a common interpolation uses the heights of that class and its neighbours.
+
+$$
+\widehat{\operatorname{Mode}}
+=L+\frac{f_m-f_-}{(f_m-f_-)+(f_m-f_+)}h.
+$$
+
+**Example.** The modal class is **5 to under 10 days**, with frequency 10. Its neighbours have frequencies 4 and 5.
+
+$$
+5+\frac{10-4}{(10-4)+(10-5)}(5)
+\approx 7.7\text{ days}.
+$$

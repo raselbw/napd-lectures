@@ -1,0 +1,356 @@
+---
+title: "Basic Statistics and Organization of Statistical Data"
+subtitle: "Module 5, Day 3"
+author: "Md. Rasel Biswas, Assistant Professor, IASDS, DU"
+date: "24 November 2026"
+lang: en
+format:
+  beamer:
+    theme: Madrid
+    aspectratio: 169
+    fontsize: 12pt
+    slide-level: 2
+    pdf-engine: pdflatex
+header-includes:
+  - |
+    ```{=latex}
+    \usepackage{booktabs}
+    \definecolor{deckblue}{HTML}{173B5E}
+    \setbeamercolor{structure}{fg=deckblue}
+    \setbeamercolor{frametitle}{fg=white,bg=deckblue}
+    \setbeamertemplate{navigation symbols}{}
+    \setbeamertemplate{footline}[frame number]
+    \setlength{\tabcolsep}{7pt}
+    ```
+---
+
+<!--
+FACILITATOR PLAN | 24 November 2026 | 6:15–8:15 p.m.
+6:15–6:40  Objectives, foundations, collection methods and variables.
+6:40–7:15  Sampling methods and choice of design. Discuss at least one choice.
+7:15–7:20  Break.
+7:20–7:45  Convert field notes to rows and columns. Check and code Union B.
+7:45–8:05  Frequency tables, cross-table, row percentages and tool choice.
+8:05–8:15  Write and discuss the statistical report.
+The final three slides are optional and sit outside these timings.
+Pause after each question. Answers appear in source comments beneath
+the questions. Use them to guide the discussion.
+-->
+
+## Learning Objectives
+
+- Define the population, unit and variables for a planning question.
+- Choose a data source and a sampling method.
+- Organize records and summarize them using counts and percentages.
+
+## Statistics
+
+**Statistics** is the practice of collecting, organizing, analysing and interpreting data.
+
+- **Descriptive statistics** summarizes the observations we have.
+- **Inferential statistics** uses sample data and a suitable design or assumptions to learn about a population.
+
+**Example.** Suppose, An upazila team in Kurigram reviews flood-relief delivery.
+
+1. Count confirmed deliveries in a register. 
+2. To estimate coverage among all affected households
+
+## Unit, Population, Sample and Frame
+
+- **Unit:** One entity studied.
+- **Population:** All units the question concerns.
+- **Sample:** The subset selected for study.
+- **Sampling frame:** The list of units or areas used for selection.
+
+**Example.** One household is the unit. All households affected by the specified flood in four unions form the population. An updated household list can serve as the frame.
+
+## Census and Sample Survey
+
+- **Census:** Seek information from every unit in the population.
+- **Sample survey:** Collect information from selected units.
+
+**Example.** An upazila could contact all 2,400 affected households to update case records, or select 240 for a survey of relief coverage.
+
+<!--
+Answer: Yes. Some households may be absent from the list or may never be reached.
+-->
+
+## Parameters and Statistics
+
+- **Parameter:** A numerical characteristic of the population.
+- **Statistic:** A numerical summary calculated from a sample.
+
+**Example.** If 180 of 240 surveyed households report receiving relief, **75%** is the sample statistic. The share among all 2,400 affected households is the population parameter.
+
+How well 75% estimates that parameter depends on selection, response and measurement.
+
+## Data Collection Methods
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.29\linewidth}p{.36\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{What it involves} & \textbf{Relief example} \\
+\midrule
+Administrative records & Use routine records & Review the union relief register \\
+Survey interview & Ask a standard set of questions & Ask whether and when a pack arrived \\
+Direct observation & Inspect or measure directly & Check access to a distribution point \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+
+<!--
+Answer: The relief register. A household survey can also reach affected households outside that list if its frame covers them.
+-->
+
+## Types of Variables
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.29\linewidth}p{.36\linewidth}@{}}
+\toprule
+\textbf{Type} & \textbf{Meaning} & \textbf{Relief example} \\
+\midrule
+Nominal & Unordered categories & Union \\
+Ordinal & Ordered categories & Low, medium or high priority \\
+Discrete & Separate numeric values & Number of household members \\
+Continuous & Values along a scale & Travel time to a relief point \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** Is a numeric household ID a quantitative variable?
+
+<!--
+Answer: It is an identifier. Calculations such as its average have no substantive meaning.
+-->
+
+## Probability and Non-Probability Sampling
+
+- **Probability sampling:** Use a random procedure. Every unit has a known or calculable chance of selection greater than zero.
+- **Non-probability sampling:** Selection does not follow a probability design. The chances are generally unknown.
+
+**Examples.** A random draw from a complete household list is probability sampling. Interviewing people who happen to be at a distribution point is convenience sampling. Deliberately interviewing households in remote chars to understand access barriers is purposive sampling.
+
+## Simple Random Sampling
+
+In **simple random sampling without replacement**, every possible sample of the specified size has the same chance of selection.
+
+**Example.** Number the 2,400 households. Use a random number generator to select 240 distinct IDs.
+
+**Question.** Does this guarantee a sample from every union?
+
+<!--
+Answer: No. The draw is made from the combined list.
+-->
+
+## Stratified Sampling
+
+Divide the population into non-overlapping groups, called **strata**. Draw a random sample from **each** stratum.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Union} & \textbf{Households on frame} & \textbf{Sample selected} \\
+\midrule
+A & 800 & 80 \\
+B & 600 & 60 \\
+C & 600 & 60 \\
+D & 400 & 40 \\
+\midrule
+\textbf{Total} & \textbf{2,400} & \textbf{240} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+The example samples 10% in each union. If each union needs a precise estimate, the sample allocation may need to change.
+
+## Cluster Sampling
+
+In **one-stage cluster sampling**, randomly select groups and study **every eligible unit** in the selected groups.
+
+**Example.** Randomly select 6 of 30 villages. Interview every flood-affected household in those 6 villages.
+
+This concentrates fieldwork. Households in the same village may have similar experiences, so the number of villages matters as well as the number of interviews.
+
+## Multistage Sampling
+
+Select groups first. Then sample units within the selected groups.
+
+**Example.** Randomly select 6 villages. Within each, randomly select 20 affected households. If each selected village has at least 20, the sample contains 120 households.
+
+<!--
+Answer: A random draw of households within each selected village.
+-->
+
+## Systematic Sampling
+
+Choose a random start and select units at a fixed interval along an ordered list.
+
+**Example.** For 240 of 2,400 households, take every 10th entry. Draw the start from 1 to 10. If the start is 7, select positions 7, 17, 27, and so on through 2,397.
+
+Check whether the list has a repeating pattern that coincides with the interval.
+
+## Choice of Sampling Method
+
+- **Complete household list:** Simple random or systematic sampling.
+- **Separate figures for each union:** Stratify by union.
+- **Costly travel and village lists available:** Consider multistage sampling.
+- **Explore why some households could not collect relief:** Purposive interviews can reveal barriers.
+
+<!--
+Answer: People who could not or chose not to come, including households facing access barriers.
+-->
+
+## Organization of Statistical Data
+
+A data table has **one row per observation** and **one column per variable**. Each cell contains one recorded value.
+
+**Example.** “A01 and A02 in Union A received relief. A03 is still waiting.”
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Household ID} & \textbf{Union} & \textbf{Delivery status} \\
+\midrule
+A01 & A & Received \\
+A02 & A & Received \\
+A03 & A & Waiting \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** What if we record every delivery visit?
+
+<!--
+Answer: Use one row per visit. The household ID may repeat.
+-->
+
+## Data Checking
+
+Check for duplicate records, missing values and inconsistent labels.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Household ID} & \textbf{Union} & \textbf{Delivery status} \\
+\midrule
+B01 & B & Received \\
+B02 & B & Received \\
+B03 & B & Received \\
+B04 & B & Waiting \\
+B04 & B & Waiting \\
+B05 & B & Waiting \\
+B06 & B & {} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** Which records need checking?
+
+<!--
+Answer: Check the repeated B04 and the blank status for B06.
+-->
+
+## Data Coding
+
+- **Received:** A delivery is confirmed.
+- **Waiting:** The household is confirmed to be awaiting delivery.
+- **To verify:** The delivery status has not been confirmed.
+
+<!--
+Answer: Keep one B04 row after confirming the repeat. Keep B06 and code it To verify. Together, the two unions have 9 households in 10 source rows.
+-->
+
+## Frequency Table
+
+A **frequency table** counts the values or categories of **one variable**. Here the variable is delivery status as of 31 October.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Delivery status} & \textbf{Households} \\
+\midrule
+Received & 5 \\
+Waiting & 3 \\
+To verify & 1 \\
+\midrule
+\textbf{Total} & \textbf{9} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+
+<!--
+Answer: 5 of 9, or about 56%. One status is still unverified.
+-->
+
+## Grouped Frequency Table
+
+A **grouped frequency table** counts numerical values in non-overlapping intervals.
+
+**Example.** Six separate confirmed deliveries took 2, 4, 5, 7, 8 and 11 days.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Waiting time (days)} & \textbf{Households} \\
+\midrule
+0 to under 4 & 1 \\
+4 to under 8 & 3 \\
+8 to under 12 & 2 \\
+\midrule
+\textbf{Total} & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+**Question.** Where does exactly 8 days go?
+
+<!--
+Answer: In 8 to under 12. The lower endpoint is included.
+-->
+
+## Cross-Table
+
+A **cross-table** or **cross-tabulation** counts observations for each combination of **two variables**. Here they are union and delivery status.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Union} & \textbf{Received} & \textbf{Waiting} & \textbf{To verify} & \textbf{Total} \\
+\midrule
+A & 2 & 1 & 0 & 3 \\
+B & 3 & 2 & 1 & 6 \\
+\midrule
+\textbf{Total} & \textbf{5} & \textbf{3} & \textbf{1} & \textbf{9} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+<!--
+Answer: Two. One additional household needs a status check.
+-->

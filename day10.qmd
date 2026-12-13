@@ -1,0 +1,380 @@
+---
+title: "Probability and the Normal Distribution"
+subtitle: "PGDDP 38 | Module 5, Day 10 | NAPD"
+author: "Md. Rasel Biswas, Assistant Professor, IASDS, University of Dhaka"
+date: "13 December 2026"
+lang: en
+format:
+  beamer:
+    theme: Madrid
+    aspectratio: 169
+    fontsize: 12pt
+    slide-level: 2
+    pdf-engine: pdflatex
+    include-in-header:
+      text: |
+        \usepackage{booktabs,graphicx}
+        \newcommand{\normalgraph}[2]{\par\centering\includegraphics[width=#2,keepaspectratio]{figures/normal-#1.png}\par}
+        \definecolor{deckblue}{HTML}{173B5E}
+        \setbeamercolor{structure}{fg=deckblue}
+        \setbeamercolor{frametitle}{fg=white,bg=deckblue}
+        \setbeamertemplate{navigation symbols}{}
+        \setbeamertemplate{footline}[frame number]
+---
+
+<!--
+Teaching plan for the instructor | 90 minutes
+ 0–10   Ask for a prediction about distance and school attendance. Define outcomes and events.
+10–28   Build the two-way table on the board. Work through “and”, “or” and complements.
+28–40   Ask pairs to choose a denominator. Discuss independence and selection.
+40–52   Move from a distribution of scores to the bell curve. Trace the two halves.
+52–66   Compare centres and spreads. Work the 68–95–99.7 rule together.
+66–80   Use the original shaded figures to read a z-score, two tails and an interval.
+80–90   Pair exercise, debrief and one-sentence research report.
+Materials: board and paper. No probability tables or software needed.
+All classroom survey figures and scores are illustrative. Original graphs are from
+Mohammad Shahed Masud, Basic Concepts of Probability and Normal Distribution,
+ISRT, University of Dhaka, 27 June 2021, slides 40–45, 65 and 67.
+Keep the figures folder next to this file. Discussion answers appear only in comments.
+-->
+
+## Probability
+
+**Probability** measures how likely an event is. It ranges from 0 (impossible) to 1 (certain). A probability of 0.5 means a 50% chance.
+
+**Example.** An education officer in a rural upazila reviews the attendance records of 100 secondary school students.
+
+For this exercise, a student is **frequently absent** if they missed **at least five school days** last month. Eighteen students met this definition.
+
+**Question.** If each record has the same chance of selection, what is the probability of picking a frequently absent student?
+
+
+<!-- Answer: 18 out of 100, or 0.18, or 18%. Exactly five missed days qualifies.
+Ask participants to suggest a reason why distance might matter. -->
+
+## Outcomes and Events
+
+An **outcome** is one possible result. The **sample space** contains all possible outcomes. An **event** is a collection of outcomes.
+
+Consider one student's attendance on two consecutive school days. Use **P** for present and **A** for absent. Read the days in order.
+
+$$
+S=\{PP,\ PA,\ AP,\ AA\}.
+$$
+
+The event “absent on exactly one day” contains $PA$ and $AP$.
+
+**Question.** Which outcomes mean “absent on at least one day”?
+
+<!-- Answer: PA, AP and AA. Listing four possible outcomes does not make
+them equally likely. Three of four labels does not imply a probability of 75%. -->
+
+## Probability and Observed Frequency
+
+For a random draw in which every record is equally likely,
+
+$$
+P(\text{frequent absence})=
+\frac{\text{Students who missed at least five days}}
+{\text{All students in the records}}=
+\frac{18}{100}=0.18.
+$$
+
+For these 100 students, the observed percentage is **18%**.
+
+**Question.** Could we report that 18% of all secondary school students in the upazila were frequently absent?
+
+<!-- Answer: The count describes these records. To generalize, ask how the
+schools and students were selected, whether any records are missing and
+whether the sample represents the upazila. -->
+
+## Joint and Marginal Probabilities
+
+The table groups students by **distance to school** and **days absent last month**.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Distance to school} & \textbf{5+ days absent} & \textbf{0--4 days absent} & \textbf{Total} \\
+\midrule
+Less than 3 km & 6 & 54 & 60 \\
+3 km or more & 12 & 28 & 40 \\
+\midrule
+\textbf{Total} & \textbf{18} & \textbf{82} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+- **Joint probability** uses a cell. The chance of living at least 3 km away **and** missing at least five days is $12/100=12\%$.
+- **Marginal probability** uses a total. The chance of living at least 3 km away is $40/100=40\%$.
+
+<!-- Ask participants to identify the 12 and 40. The random draw is from
+all 100 records in both cases. -->
+
+## Complement and Addition Rules
+
+**Complement.** The chance of missing fewer than five days is
+
+$$
+1-P(\text{frequent absence})=1-0.18=0.82.
+$$
+
+**Addition.** Suppose the officer wants to contact students who live at least 3 km away **or** were frequently absent, including those who meet both conditions.
+
+Of 100 students, 40 meet the distance condition, 18 meet the absence condition and 12 meet both.
+
+$$
+P(\text{either or both})=\frac{40+18-12}{100}=46\%.
+$$
+
+**Question.** Why do we subtract 12?
+
+<!-- Answer: The same 12 students appear in both counts. The officer needs
+46 distinct students. Verify against the 54 students who meet neither condition. -->
+
+## Conditional Probability
+
+The word **among** tells us which group to use as the denominator.
+
+```{=latex}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Distance to school} & \textbf{5+ days absent} & \textbf{0--4 days absent} & \textbf{Total} \\
+\midrule
+Less than 3 km & 6 & 54 & 60 \\
+3 km or more & 12 & 28 & 40 \\
+\midrule
+\textbf{Total} & \textbf{18} & \textbf{82} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+Among the 40 students who live at least 3 km away, **12** were frequently absent.
+
+$$
+P(\text{frequent absence}\mid\text{distance}\geq 3\text{ km})
+=\frac{12}{40}=30\%.
+$$
+
+**Question.** Among frequently absent students, what percentage live at least 3 km away?
+
+<!-- Answer: 12/18 = 66.7%. Invite one person to point to the row total 40
+and another to the column total 18. Both questions refer to the same 12 students. -->
+
+## Independence and Association
+
+Two events are **independent** if knowing that one occurred leaves the probability of the other unchanged.
+
+The percentage of students who missed at least five days was
+
+- **10%** among those living less than 3 km away (6 of 60),
+- **30%** among those living at least 3 km away (12 of 40),
+- **18%** among all 100 students (18 of 100).
+
+**Discuss.** The more distant group had three times the rate of frequent absence. Should the upazila introduce a school bus service on this evidence alone?
+
+<!-- Answer: The two events are associated in these records. The gap is
+20 percentage points. Discuss transport costs, road conditions, income and
+other possible explanations. Ask students about barriers and consider a
+pilot with a suitable comparison group to assess the effect of transport. -->
+
+## Probability Distributions
+
+A **random variable** gives a numerical value to an outcome. Its **distribution** describes how probability is spread across possible values.
+
+- **Discrete.** The number of school days missed last month takes whole-number values.
+- **Continuous.** Travel time to school can take any value within an interval.
+
+**Link to our earlier lectures.** The mean describes the centre. The standard deviation describes the spread. The distribution also shows the shape.
+
+**Question.** Would travel times be symmetric if a few pupils had unusually long journeys?
+
+<!-- Answer: They may have a long right tail. A histogram can help check.
+Recall why the median and IQR can be useful for skewed data. -->
+
+## The Normal Distribution
+
+A **normal distribution** is a symmetric, bell-shaped model. Its mean, median and mode coincide at the centre, $\mu$.
+
+```{=latex}
+{\normalgraph{40}{.59\linewidth}}
+```
+
+The entire area under the curve represents **100% of the probability**. The probability of an interval is the area above that interval.
+
+<!-- Trace the baseline and the shaded region. The vertical height alone is
+a density. Students only need to read areas in this lecture. -->
+
+## Symmetry
+
+The mean divides a normal curve into two equal halves.
+
+```{=latex}
+{\normalgraph{41}{.55\linewidth}}
+```
+
+Assessment scores are approximately normal with a mean of **50**.
+
+**Question.** Of 200 learners, roughly how many would score above 50?
+
+<!-- Answer: About 100 under the model. Actual counts vary. Treat the score
+scale as continuous for this illustration. -->
+
+## Mean and Location
+
+Changing the mean shifts the centre of the curve. Here the three groups have means of **20, 30 and 40** and the same SD of **5**.
+
+```{=latex}
+{\normalgraph{44}{.66\linewidth}}
+```
+
+**Question.** Which group has the greatest spread?
+
+<!-- Answer: All three have the same SD. Ask the group to compare the widths
+of the curves, then read the labels. -->
+
+## Standard Deviation and Spread
+
+The three groups have the same mean of **50**. Their standard deviations are **5, 10 and 16**.
+
+```{=latex}
+{\normalgraph{43}{.64\linewidth}}
+```
+
+**Question.** Which group would you expect to have the largest share of scores below 30?
+
+<!-- Answer: SD 16. The cutoff is only 1.25 SD below the mean in that group,
+compared with 2 SD and 4 SD in the other groups. A wider curve has a lower
+peak because its total area remains one. -->
+
+## The 68–95–99.7 Rule
+
+For a normal distribution, the share within a given distance of the mean follows a predictable pattern.
+
+```{=latex}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Distance from the mean} & \textbf{Score interval} & \textbf{Approx. share} \\
+\midrule
+Within 1 SD & 40 to 60 & 68\% \\
+Within 2 SDs & 30 to 70 & 95\% \\
+Within 3 SDs & 20 to 80 & 99.7\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+Here the mean is **50** and the SD is **10**.
+
+**Question.** Of 1,000 learners, roughly how many would score between 40 and 60?
+
+<!-- Answer: About 680. The intervals are nested. Do not add their percentages.
+Have participants find the endpoints before reading the percentages. -->
+
+## Tail Probabilities
+
+The **tails** are the regions far from the centre. About 0.3% of a normal distribution lies outside three SDs of the mean.
+
+```{=latex}
+{\normalgraph{42}{.67\linewidth}}
+```
+
+**Question.** If about 95% of scores lie between 30 and 70, what percentage would you expect **above 70**?
+
+<!-- Answer: About 2.5%. Both tails together contain about 5%, shared equally.
+The figure shows the smaller tails beyond THREE SDs. Point out that 70 is
+TWO SDs above 50 before using the 95% rule. -->
+
+## Standard Normal Distribution
+
+A **z-score** tells us how many standard deviations a value lies above or below the mean.
+
+```{=latex}
+{\normalgraph{45}{.55\linewidth}}
+```
+
+$$
+z=\frac{x-\mu}{\sigma}
+\qquad
+\text{For a score of 60,}\quad z=\frac{60-50}{10}=1.
+$$
+
+**Question.** How would you describe a score with $z=-1$?
+
+<!-- Answer: One SD below the mean, or 40 points here. A normal variable
+converted to z-scores follows the standard normal distribution. -->
+
+## Probability Below a Score
+
+```{=latex}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}
+\normalgraph{65}{.96\linewidth}
+\end{column}
+\begin{column}{.48\textwidth}
+The assessment has mean 50 and SD 10. For a score of 55,
+\[
+z=\frac{55-50}{10}=0.50.
+\]
+The shaded area is the same on both scales.
+\medskip
+
+About \textbf{69.15\%} of scores fall below 55 under this model.
+\end{column}
+\end{columns}
+```
+
+<!-- Read the two axes together: 55 on the raw scale is 0.50 on the standard
+scale. The area is supplied by the graph. There is no need to teach a z-table. -->
+
+## Probabilities Above and Between Scores
+
+```{=latex}
+{\normalgraph{67}{.6\linewidth}}
+```
+
+The graph gives $P(X<35)=0.0668$. From the previous graph, $P(X<55)=0.6915$.
+
+1. What percentage of scores lie **above 55**?
+2. What percentage lie **between 35 and 55**?
+
+<!-- Answer: Above 55 is 1 − 0.6915 = 0.3085, or 30.85%.
+Between 35 and 55 is 0.6915 − 0.0668 = 0.6247, or 62.47%.
+Ask one pair to sketch each shaded region. Check that 6.68 + 62.47 + 30.85 = 100. -->
+
+## Application in Education Research
+
+A district education team is planning additional reading support. In a group of **800 learners**, reading scores are approximately normal with a **mean of 60** and an **SD of 10**.
+
+Work in pairs.
+
+1. What score is one SD below the mean?
+2. Using the 68% rule, roughly how many learners would score below that point?
+3. The team has 100 places. How would you describe the likely demand?
+4. What would you check before deciding whom to invite?
+
+<!-- Answers: 50 points. About 32% lie outside 50 to 70, so about 16% are
+below 50. That gives 128 learners, about 28 more than available places if all
+qualify and participate. For actual invitations, use observed scores, check for
+missing assessments, consider measurement error and agree on eligibility rules.
+The exact normal area gives about 127. Accept both estimates. -->
+
+## Interpretation in Research Reports
+
+- **Name the group.** “Among students living at least 3 km away” and “among frequently absent students” use different denominators.
+- **Check the shape.** Inspect a histogram before using normal probabilities. Strong skewness or two peaks may call for a different approach.
+- **Label estimates.** Report a model-based expected count as an estimate. Use observed counts when the relevant records are complete.
+
+**Closing question.** If you have all 800 reading scores, how would you find the share below 50?
+
+<!-- Answer: Count the scores below 50 and divide by 800. A normal model is
+unnecessary for that descriptive question. -->
+
+
